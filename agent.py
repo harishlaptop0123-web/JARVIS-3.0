@@ -7,11 +7,13 @@ from livekit.plugins import (
     ai_coustics,
 )
 
+from prompt import AGENT_INSTRUCTION, AGENT_RESPONSE
+
 load_dotenv(".env.local")
 
 class Assistant(Agent):
     def __init__(self) -> None:
-        super().__init__(instructions="You are a helpful voice AI assistant.")
+        super().__init__(instructions=AGENT_INSTRUCTION)
 
 server = AgentServer()
 
@@ -21,7 +23,7 @@ async def my_agent(ctx: agents.JobContext):
     llm=google.realtime.RealtimeModel(
         voice="Puck",
         temperature=0.8,
-        instructions="You are a helpful assistant",
+        instructions=AGENT_INSTRUCTION,
     ),
 )
     await session.start(
@@ -35,7 +37,7 @@ async def my_agent(ctx: agents.JobContext):
     )
 
     await session.generate_reply(
-        instructions="Greet the user and offer your assistance. You should start by speaking in English."
+        instructions=AGENT_RESPONSE
     )
 
 
